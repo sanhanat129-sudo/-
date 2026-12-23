@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รางจืด vs ย่านาง: เอกลักษณ์ทางเภสัชเวท</title>
+<meta name="description" content="หน้าอธิบายโครงร่างงานวิจัยเรื่องการตรวจสอบเอกลักษณ์ทางเภสัชเวทของรางจืด (Thunbergia laurifolia) และการจำแนกจากย่านาง (Tiliacora triandra) ด้วยลักษณะมหภาคและจุลภาค พร้อมคลังคำถาม-คำตอบกว่า 100 ข้อ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f3f6ef;
+    --bg-soft: #e9efe2;
+    --ink: #16261d;
+    --ink-soft: #46584c;
+    --line: #d2ddc8;
+    --card: #ffffff;
+    --primary: #28513c;
+    --primary-2: #3a7256;
+    --primary-ink: #ffffff;
+    --accent: #b9802a;
+    --accent-ink: #1a1205;
+    --accent-soft: #f1e2c5;
+    --flag: #9c4030;
+    --flag-soft: #f3ddd6;
+    --shadow: 0 1px 2px rgba(22,38,29,.06), 0 8px 24px -8px rgba(22,38,29,.12);
+    --font-display: 'Noto Serif Thai', 'Noto Serif', serif;
+    --font-body: 'IBM Plex Sans Thai', 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #0e1612; --bg-soft: #141e18; --ink: #e9f0e5; --ink-soft: #a9bba9;
+      --line: #2a3a2b; --card: #141e18; --primary: #7fbf98; --primary-2: #5a9b7a;
+      --primary-ink: #0d170f; --accent: #e0b062; --accent-ink: #1a1205;
+      --accent-soft: #2c2310; --flag: #e2897a; --flag-soft: #2c1714;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -8px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0e1612; --bg-soft: #141e18; --ink: #e9f0e5; --ink-soft: #a9bba9;
+    --line: #2a3a2b; --card: #141e18; --primary: #7fbf98; --primary-2: #5a9b7a;
+    --primary-ink: #0d170f; --accent: #e0b062; --accent-ink: #1a1205;
+    --accent-soft: #2c2310; --flag: #e2897a; --flag-soft: #2c1714;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -8px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3{ font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  p{ margin: 0; }
+  a{ color: var(--primary); }
+  .wrap{ max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  ::selection{ background: var(--accent-soft); color: var(--ink); }
+
+  /* ---------- scroll progress ---------- */
+  #progress{
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 100; transition: width .08s linear;
+  }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- top nav ---------- */
+  .topnav{
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width: 960px; margin: 0 auto; padding: 10px 20px;
+    display: flex; gap: 14px; align-items: center; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar{ display: none; }
+  .topnav-tag{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+    color: var(--ink-soft); white-space: nowrap; padding-right: 10px; border-right: 1px solid var(--line);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .topnav-tag .leaf-dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+  .topnav a{
+    font-size: 13.5px; text-decoration: none; color: var(--ink-soft);
+    white-space: nowrap; padding: 4px 2px; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s;
+  }
+  .topnav a:hover, .topnav a.active{ color: var(--primary); border-color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position: relative; padding: 60px 0 44px; overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-bg{
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 380px at 88% -8%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%),
+      radial-gradient(700px 320px at -5% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
+  }
+  .float-leaf{ position: absolute; opacity: .35; animation: drift 16s ease-in-out infinite; }
+  @keyframes drift{ 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-14px) rotate(6deg);} }
+  .hero > .wrap{ position: relative; z-index: 1; }
+  .kicker{
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em;
+    color: var(--primary); background: var(--bg-soft);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px;
+  }
+  .kicker .dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.4; transform:scale(1.4);} }
+  h1.title{ font-size: clamp(26px, 4.2vw, 40px); font-weight: 700; color: var(--ink); }
+  .title-en{
+    display: block; margin-top: 10px; font-family: var(--font-body);
+    font-weight: 500; font-size: clamp(14px, 2vw, 17px); color: var(--ink-soft); font-style: italic;
+  }
+  .byline{ margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--ink-soft); }
+  .byline b{ color: var(--ink); font-weight: 600; }
+
+  .hero-stats{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .hero-stat{
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 16px; box-shadow: var(--shadow); display: flex; align-items: baseline; gap: 8px;
+  }
+  .hero-stat .n{ font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .hero-stat .l{ font-size: 12px; color: var(--ink-soft); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 48px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 8px; display:block;
+  }
+  h2.sec-title{ font-size: clamp(21px, 3vw, 27px); margin-bottom: 18px; }
+  .lede{ color: var(--ink-soft); font-size: 15.5px; max-width: 68ch; margin-bottom: 22px; }
+
+  /* ---------- compare cards ---------- */
+  .compare{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 620px){ .compare{ grid-template-columns: 1fr; } }
+  .plant-card{
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; position: relative; overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .plant-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+  .plant-card.target{ border-color: var(--primary); }
+  .plant-card.lookalike{ border-color: var(--flag); }
+  .plant-leaf{ width: 54px; height: 54px; margin-bottom: 14px; }
+  .plant-name-th{ font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+  .plant-name-en{ font-style: italic; color: var(--ink-soft); font-size: 13.5px; margin-top: 2px; display:block; }
+  .plant-role{
+    display: inline-block; margin-top: 10px; font-size: 11.5px; font-family: var(--font-mono);
+    padding: 3px 9px; border-radius: 999px; letter-spacing: .03em;
+  }
+  .plant-card.target .plant-role{ background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); }
+  .plant-card.lookalike .plant-role{ background: var(--flag-soft); color: var(--flag); }
+  .plant-traits{ margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-soft); }
+  .plant-traits li{ padding: 6px 0; border-top: 1px dashed var(--line); display: flex; gap: 8px; }
+  .plant-traits li:first-child{ border-top: none; }
+  .plant-traits b{ color: var(--ink); font-weight: 600; min-width: 92px; flex-shrink:0; }
+
+  .prose{ font-size: 15.5px; color: var(--ink); max-width: 72ch; }
+  .prose + .prose{ margin-top: 14px; }
+
+  /* ---------- question/objective pairs ---------- */
+  .qo-grid{ display: grid; gap: 14px; }
+  .qo-item{
+    display: grid; grid-template-columns: 34px 1fr; gap: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    transition: box-shadow .2s ease;
+  }
+  .qo-item:hover{ box-shadow: var(--shadow); }
+  .qo-num{ font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--accent); }
+  .qo-rq{ font-size: 15px; margin-bottom: 6px; }
+  .qo-obj{ font-size: 13.5px; color: var(--ink-soft); padding-top: 8px; border-top: 1px dashed var(--line); }
+  .qo-obj b{ color: var(--primary); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; margin-right: 6px; }
+
+  /* ---------- FINER ---------- */
+  .finer{ display: grid; gap: 10px; }
+  .finer-row{
+    display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .finer-letter{ display: flex; align-items: center; gap: 10px; }
+  .finer-letter .circle{
+    width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--primary-ink);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--font-display); flex-shrink: 0;
+  }
+  .finer-letter span{ font-size: 13px; font-weight: 600; }
+  .finer-row p{ font-size: 14px; color: var(--ink-soft); }
+
+  .pico{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pico-chip{
+    background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 13px; font-size: 13.5px; flex: 1 1 220px;
+  }
+  .pico-chip b{ font-family: var(--font-mono); color: var(--accent); margin-right: 6px; }
+
+  .two-col{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 620px){ .two-col{ grid-template-columns: 1fr; } }
+  .panel{ background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .panel h3{ font-size: 15.5px; margin-bottom: 10px; color: var(--primary); }
+  .panel ul{ margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }
+  .panel li{ margin-bottom: 6px; }
+
+  .stats{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 700px){ .stats{ grid-template-columns: repeat(2, 1fr); } }
+  .stat{
+    background: var(--primary); color: var(--primary-ink); border-radius: 14px;
+    padding: 18px 14px; text-align: center; transition: transform .2s ease;
+  }
+  .stat:hover{ transform: translateY(-3px); }
+  .stat .num{ font-family: var(--font-display); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .lbl{ font-size: 12px; opacity: .85; margin-top: 4px; }
+
+  .benefits{ display: grid; gap: 10px; }
+  .benefit{ display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 15px; padding: 4px 0; }
+  .benefit .check{ color: var(--primary); font-weight: 700; }
+
+  /* ---------- Q&A toolbar ---------- */
+  .qa-note{
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 22px;
+  }
+  .qa-note b{ color: var(--ink); }
+
+  .qa-toolbar{
+    position: sticky; top: 45px; z-index: 15;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .qa-search{ position: relative; margin-bottom: 12px; }
+  .qa-search input{
+    width: 100%; padding: 11px 40px 11px 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font-family: var(--font-body); font-size: 14.5px;
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .qa-search input:focus{ border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+  .qa-search svg{ position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-soft); }
+  .qa-clear{
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 18px; padding: 4px 8px; display: none;
+  }
+  .qa-pills{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .qa-pill{
+    font-family: var(--font-body); font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-soft); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: all .15s ease; white-space: nowrap;
+  }
+  .qa-pill:hover{ border-color: var(--primary); color: var(--primary); }
+  .qa-pill.active{ background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+  .qa-toolbar-row{ display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+  .qa-count{ font-size: 12.5px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .qa-toggle-all{
+    font-size: 12.5px; font-family: var(--font-mono); background: none; border: 1px solid var(--line);
+    color: var(--primary); border-radius: 8px; padding: 5px 10px; cursor: pointer; transition: background .15s;
+  }
+  .qa-toggle-all:hover{ background: var(--bg-soft); }
+
+  /* ---------- Q&A accordion ---------- */
+  #qaList{ display: grid; gap: 10px; }
+  .qa-item{
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    transition: border-color .2s ease;
+  }
+  .qa-item.open{ border-color: var(--primary); }
+  .qa-item[hidden]{ display: none; }
+  .qa-q{
+    all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+    padding: 15px 44px 15px 16px; font-weight: 600; font-size: 14.5px;
+    position: relative; display: flex; gap: 10px; align-items: flex-start; color: var(--ink);
+  }
+  .qa-tag{
+    flex-shrink: 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--accent);
+    background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; margin-top: 2px;
+  }
+  .qa-chevron{
+    position: absolute; right: 14px; top: 16px; width: 18px; height: 18px; color: var(--ink-soft);
+    transition: transform .25s ease;
+  }
+  .qa-item.open .qa-chevron{ transform: rotate(135deg); color: var(--primary); }
+  .qa-panel{ display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+  .qa-item.open .qa-panel{ grid-template-rows: 1fr; }
+  .qa-panel-inner{ overflow: hidden; }
+  .qa-body{ padding: 0 44px 16px 16px; font-size: 14px; color: var(--ink-soft); }
+  .qa-cites{ margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cite-chip{
+    font-size: 11.5px; font-family: var(--font-mono); color: var(--primary);
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 7px;
+    padding: 3px 8px; cursor: pointer; transition: background .15s, transform .15s;
+  }
+  .cite-chip:hover{ background: var(--accent-soft); color: var(--accent-ink); transform: translateY(-1px); }
+  .cite-chip.hot{ border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .no-results{ text-align: center; padding: 40px 20px; color: var(--ink-soft); font-size: 14px; display: none; }
+  .no-results.show{ display: block; }
+
+  /* ---------- references ---------- */
+  .refs{ font-size: 13.5px; color: var(--ink-soft); }
+  .refs h3{ font-size: 14px; color: var(--primary); margin: 20px 0 10px; }
+  .refs h3:first-child{ margin-top: 0; }
+  .ref-item{
+    display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 6px;
+    border-top: 1px dashed var(--line); border-radius: 8px; transition: background .4s ease;
+  }
+  .ref-item:first-of-type{ border-top: none; }
+  .ref-item.flash{ background: var(--accent-soft); }
+  .ref-num{ font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .ref-badge{
+    display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    padding: 1px 6px; border-radius: 999px; margin-left: 6px; background: var(--accent); color: var(--accent-ink);
+  }
+
+  /* ---------- back to top ---------- */
+  #toTop{
+    position: fixed; bottom: 22px; right: 22px; z-index: 40;
+    width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--primary-ink);
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #toTop.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  footer{ padding: 30px 0 50px; text-align: center; font-size: 12.5px; color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-tag"><span class="leaf-dot"></span>รางจืด × ย่านาง</span>
+    <a href="#background">ที่มา</a>
+    <a href="#rq">คำถามวิจัย</a>
+    <a href="#finer">FINER/PICO</a>
+    <a href="#method">วิธีดำเนินการ</a>
+    <a href="#feasibility">ความเป็นไปได้</a>
+    <a href="#benefits">ประโยชน์</a>
+    <a href="#qa">ถาม–ตอบ (100)</a>
+    <a href="#refs">อ้างอิง</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="float-leaf" style="top:12%;right:8%" width="40" height="40" viewBox="0 0 64 64" fill="none"><path d="M32 6C20 14 10 26 10 40c0 10 10 18 22 18s22-8 22-18C54 26 44 14 32 6Z" stroke="#28513c" stroke-width="2"/></svg>
+    <svg class="float-leaf" style="top:55%;left:4%;animation-delay:-5s" width="30" height="30" viewBox="0 0 64 64" fill="none"><path d="M32 6c-14 10-24 22-24 34 0 11 11 18 24 18s24-7 24-18C56 28 46 16 32 6Z" stroke="#9c4030" stroke-width="2"/></svg>
+  </div>
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>โครงร่างวิจัย · วิชาระเบียบวิธีวิจัยทางการแพทย์แผนไทยประยุกต์</span>
+    <h1 class="title">
+      การตรวจสอบเอกลักษณ์ทางเภสัชเวทของรางจืด<br>และการจำแนกจากย่านาง
+      <span class="title-en">Pharmacognostic Authentication of <em>Thunbergia laurifolia</em> and Its Differentiation from <em>Tiliacora triandra</em> Using Macroscopic and Microscopic Characteristics</span>
+    </h1>
+    <div class="byline">
+      <span><b>ผู้วิจัย:</b> ชนิกานต์ ยางสิงอ้อ, ศุภานัน กาดกอง, วรินทร ฉายจิตร</span>
+      <span><b>ที่ปรึกษา:</b> ผศ.ดร.พรพิมล วงศ์สุวรรณ</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="n" data-count="100">0</span><span class="l">คำถาม-คำตอบ</span></div>
+      <div class="hero-stat"><span class="n" data-count="10">0</span><span class="l">หมวดหมู่</span></div>
+      <div class="hero-stat"><span class="n" data-count="20">0</span><span class="l">แหล่งอ้างอิง</span></div>
+      <div class="hero-stat"><span class="n" data-count="2">0</span><span class="l">ชนิดพืชเปรียบเทียบ</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="background" class="reveal">
+    <span class="eyebrow">Background</span>
+    <h2 class="sec-title">ความเป็นมาและความสำคัญของปัญหา</h2>
+    <p class="prose">รางจืด (<em>Thunbergia laurifolia</em> Lindl.) เป็นสมุนไพรสำคัญทางการแพทย์แผนไทย อยู่ในบัญชียาหลักแห่งชาติด้านสมุนไพร โดยเฉพาะส่วนใบที่ใช้เป็นวัตถุดิบหลักในการถอนพิษและลดไข้ แต่ย่านาง (<em>Tiliacora triandra</em> Diels.) ซึ่งมีลักษณะใบคล้ายคลึงกันมาก อาจก่อให้เกิดความสับสนในการเก็บเกี่ยวและพบการปลอมปนในผลิตภัณฑ์สมุนไพรรางจืดได้</p>
+    <p class="prose" style="margin-top:14px">การตรวจสอบลักษณะทางมหภาคและจุลภาคจึงเป็นวิธีสำคัญในการยืนยันเอกลักษณ์และควบคุมคุณภาพวัตถุดิบ การศึกษานี้จึงมุ่งเปรียบเทียบลักษณะทางมหภาคและจุลภาคของใบรางจืดและใบย่านางที่เก็บจากแหล่งต่าง ๆ ในประเทศไทย (ยืนยันชนิดด้วยลักษณะทางสัณฐานวิทยา) เพื่อใช้เป็นข้อมูลอ้างอิง และตรวจสอบผลิตภัณฑ์สมุนไพรรางจืดจำนวน 5 ผลิตภัณฑ์ที่จำหน่ายในประเทศไทย เพื่อประเมินการปรากฏของลักษณะที่บ่งชี้การปลอมปนของย่านาง</p>
+
+    <div class="compare" style="margin-top:28px">
+      <div class="plant-card target">
+        <svg class="plant-leaf" viewBox="0 0 64 64" fill="none"><path d="M32 6C20 14 10 26 10 40c0 10 10 18 22 18s22-8 22-18C54 26 44 14 32 6Z" fill="none" stroke="#28513c" stroke-width="2.5"/><path d="M32 10v46M32 22l-10 8M32 22l10 8M32 34l-11 8M32 34l11 8" stroke="#28513c" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="plant-name-th">รางจืด</span>
+        <span class="plant-name-en">Thunbergia laurifolia Lindl.</span>
+        <span class="plant-role">พืชเป้าหมาย · วัตถุดิบหลัก</span>
+        <ul class="plant-traits">
+          <li><b>การเรียงใบ</b> ใบเดี่ยว เรียงตรงข้ามเป็นคู่</li>
+          <li><b>ขนาดใบ</b> กว้าง ~4–7 ซม. ยาว ~8–15 ซม.</li>
+          <li><b>ผิวใบ</b> ค่อนข้างเรียบ มันเล็กน้อย</li>
+          <li><b>การใช้</b> ใบถอนพิษ ลดไข้ อยู่ในบัญชียาหลักแห่งชาติ</li>
+        </ul>
+      </div>
+      <div class="plant-card lookalike">
+        <svg class="plant-leaf" viewBox="0 0 64 64" fill="none"><path d="M32 6C18 16 8 28 8 40c0 11 11 18 24 18s24-7 24-18C56 28 46 16 32 6Z" fill="none" stroke="#9c4030" stroke-width="2.5"/><path d="M32 10c-2 12-2 34 0 46M32 14l-9 6 9 4M32 14l9 6-9 4M32 24l-10 7 10 4M32 24l10 7-10 4" stroke="#9c4030" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="plant-name-th">ย่านาง</span>
+        <span class="plant-name-en">Tiliacora triandra Diels.</span>
+        <span class="plant-role">พืชคล้ายคลึง · เสี่ยงปลอมปน</span>
+        <ul class="plant-traits">
+          <li><b>การเรียงใบ</b> ใบเดี่ยว เรียงสลับ</li>
+          <li><b>เส้นใบหลัก</b> แยกจากฐานใบ 5 เส้นชัดเจน</li>
+          <li><b>เส้นใบย่อย</b> เป็นร่างแหเห็นชัดทั้งสองด้าน</li>
+          <li><b>การใช้</b> น้ำใบคั้น (น้ำแกงเลียง, ผักพื้นบ้าน)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="rq" class="reveal">
+    <span class="eyebrow">Research Question &amp; Objectives</span>
+    <h2 class="sec-title">คำถามวิจัยและวัตถุประสงค์</h2>
+    <p class="lede">คำถามวิจัยแต่ละข้อจับคู่กับวัตถุประสงค์ที่ตอบคำถามนั้นโดยตรง</p>
+    <div class="qo-grid">
+      <div class="qo-item">
+        <span class="qo-num">1</span>
+        <div>
+          <p class="qo-rq">รางจืดและย่านางมีลักษณะทางมหภาคและจุลภาคแตกต่างกันอย่างไร</p>
+          <p class="qo-obj"><b>OBJ 1</b>ศึกษาลักษณะทางมหภาคของรางจืดและย่านาง เพื่อระบุลักษณะทางสัณฐานวิทยาที่แตกต่างกัน</p>
+        </div>
+      </div>
+      <div class="qo-item">
+        <span class="qo-num">2</span>
+        <div>
+          <p class="qo-rq">ลักษณะใดสามารถใช้เป็นเกณฑ์จำแนกความแตกต่างระหว่างพืชทั้งสองชนิดได้</p>
+          <p class="qo-obj"><b>OBJ 2</b>เปรียบเทียบลักษณะทางมหภาคและจุลภาคของพืชทั้งสองชนิด เพื่อค้นหาลักษณะสำคัญที่ใช้แยกแยะได้</p>
+        </div>
+      </div>
+      <div class="qo-item">
+        <span class="qo-num">3</span>
+        <div>
+          <p class="qo-rq">ผลิตภัณฑ์สมุนไพรรางจืดทั้ง 5 ผลิตภัณฑ์มีลักษณะทางจุลภาคที่บ่งชี้การปลอมปนของย่านางหรือไม่</p>
+          <p class="qo-obj"><b>OBJ 3</b>จัดทำข้อมูลลักษณะทางเภสัชเวท เพื่อใช้เป็นเกณฑ์ตรวจสอบเอกลักษณ์ของรางจืดและการปลอมปนของย่านาง</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finer" class="reveal">
+    <span class="eyebrow">FINER &amp; PICO</span>
+    <h2 class="sec-title">ความสมเหตุสมผลของโครงร่างวิจัย</h2>
+    <div class="finer">
+      <div class="finer-row"><div class="finer-letter"><span class="circle">F</span><span>Feasible</span></div><p>ใช้เครื่องมือพื้นฐาน (กล้องจุลทรรศน์) วัตถุดิบหาง่าย ราคาถูก ต้องมีผู้เชี่ยวชาญยืนยันชนิดพืช (voucher specimen)</p></div>
+      <div class="finer-row"><div class="finer-letter"><span class="circle">I</span><span>Interesting</span></div><p>รางจืดอยู่ในบัญชียาหลักแห่งชาติ ใช้แพร่หลายและมักสับสนกับย่านาง</p></div>
+      <div class="finer-row"><div class="finer-letter"><span class="circle">N</span><span>Novel</span></div><p>มีเกณฑ์มาตรฐานของรางจืดอยู่แล้ว แต่การเปรียบเทียบกับสิ่งปลอมปนโดยตรงยังมีน้อย</p></div>
+      <div class="finer-row"><div class="finer-letter"><span class="circle">E</span><span>Ethical</span></div><p>ไม่เกี่ยวข้องกับมนุษย์หรือสัตว์ทดลอง ความเสี่ยงต่ำ</p></div>
+      <div class="finer-row"><div class="finer-letter"><span class="circle">R</span><span>Relevant</span></div><p>การปลอมปนกระทบความถูกต้อง ความปลอดภัย และประสิทธิผลของผลิตภัณฑ์</p></div>
+    </div>
+    <div class="pico">
+      <div class="pico-chip"><b>P</b>รางจืด</div>
+      <div class="pico-chip"><b>I</b>เปรียบเทียบลักษณะทางสัณฐานวิทยา</div>
+      <div class="pico-chip"><b>C</b>ย่านาง</div>
+      <div class="pico-chip"><b>O</b>เอกลักษณ์ของรางจืดและย่านางมีความแตกต่างกันอย่างไร</div>
+    </div>
+  </section>
+
+  <section id="method" class="reveal">
+    <span class="eyebrow">Variables &amp; Method</span>
+    <h2 class="sec-title">ตัวแปรและวิธีดำเนินการวิจัยเบื้องต้น</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>ตัวแปรในการวิจัย</h3>
+        <ul>
+          <li><b>ตัวแปรต้น:</b> ชนิดพืช (รางจืด, ย่านาง)</li>
+          <li><b>ตัวแปรตาม:</b> ลักษณะทางสัณฐานวิทยาและจุลทรรศน์ของใบพืชทั้งสองชนิด</li>
+          <li><b>วิธีการวัด:</b> สังเกต ถ่ายภาพ และเปรียบเทียบลักษณะเซลล์/เนื้อเยื่อภายใต้กล้องจุลทรรศน์</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>รูปแบบการวิจัย</h3>
+        <ul>
+          <li><b>Laboratory-based Experimental Research</b> (การวิจัยเชิงทดลองในห้องปฏิบัติการ)</li>
+          <li>เตรียมตัวอย่างและตรวจสอบด้วยกล้องจุลทรรศน์ เพื่อเปรียบเทียบและระบุลักษณะเฉพาะที่จำแนกพืชทั้งสองชนิด</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="feasibility" class="reveal">
+    <span class="eyebrow">Feasibility</span>
+    <h2 class="sec-title">ความเป็นไปได้ของโครงการ</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">เดือน</div></div>
+      <div class="stat"><div class="num" data-count="1500">0</div><div class="lbl">บาท (งบประมาณ)</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">ผลิตภัณฑ์ที่ตรวจสอบ</div></div>
+      <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">ชนิดพืชเปรียบเทียบ</div></div>
+    </div>
+  </section>
+
+  <section id="benefits" class="reveal">
+    <span class="eyebrow">Expected Benefits</span>
+    <h2 class="sec-title">ประโยชน์ที่คาดว่าจะได้รับ</h2>
+    <div class="benefits">
+      <div class="benefit"><span class="check">✓</span><span>ได้ข้อมูลลักษณะทางมหภาคและจุลภาคของรางจืดและย่านางเป็นข้อมูลอ้างอิง</span></div>
+      <div class="benefit"><span class="check">✓</span><span>ได้ลักษณะสำคัญที่ใช้จำแนกความแตกต่างระหว่างพืชทั้งสองชนิด</span></div>
+      <div class="benefit"><span class="check">✓</span><span>ทราบผลตรวจสอบผลิตภัณฑ์สมุนไพรรางจืดทั้ง 5 ผลิตภัณฑ์ว่าพบลักษณะบ่งชี้การปลอมปนของย่านางหรือไม่</span></div>
+      <div class="benefit"><span class="check">✓</span><span>เป็นข้อมูลพื้นฐานควบคุมคุณภาพผลิตภัณฑ์สมุนไพร และแนวทางวิจัยเภสัชเวทต่อไป</span></div>
+    </div>
+  </section>
+
+  <section id="qa" class="reveal">
+    <span class="eyebrow">Q&amp;A</span>
+    <h2 class="sec-title">คลังคำถาม-คำตอบ 100 ข้อ</h2>
+    <p class="lede">รวบรวมคำถามที่คาดว่าผู้อ่านหรือกรรมการสอบโครงร่างวิจัยอาจถาม แบ่งเป็น 10 หมวด พร้อมคำตอบที่อ้างอิงงานวิจัย ให้น้ำหนักกับงานตีพิมพ์ปี 2025 ก่อน ค้นหาหรือกรองตามหมวดด้านล่างได้ทันที</p>
+    <div class="qa-note">
+      <b>หมายเหตุเรื่องสถานะงานวิจัย:</b> เอกสารต้นฉบับเป็น "โครงร่างวิจัย" (research proposal) ยังไม่ใช่รายงานผลการทดลองจริง คำตอบด้านล่างอ้างอิงเนื้อหาจากโครงร่าง [1] ร่วมกับวรรณกรรมเภสัชเวทที่ตีพิมพ์แล้ว เพื่อสนับสนุนเหตุผลและแนวทางของโครงการ ไม่ใช่ผลการทดลองที่เกิดขึ้นจริง
+    </div>
+
+    <div class="qa-toolbar reveal">
+      <div class="qa-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="qaSearch" type="text" placeholder="ค้นหาคำถาม เช่น DNA, ปากใบ, ผลิตภัณฑ์, THP...">
+        <button class="qa-clear" id="qaClear" type="button" aria-label="ล้างคำค้นหา">×</button>
+      </div>
+      <div class="qa-pills" id="qaPills"></div>
+      <div class="qa-toolbar-row">
+        <span class="qa-count" id="qaCount">แสดง 100 จาก 100 คำถาม</span>
+        <button class="qa-toggle-all" id="qaToggleAll" type="button">ขยายทั้งหมด</button>
+      </div>
+    </div>
+
+    <div id="qaList"></div>
+    <div class="no-results" id="qaEmpty">ไม่พบคำถามที่ตรงกับคำค้นหาหรือหมวดที่เลือก ลองล้างตัวกรองดู</div>
+  </section>
+
+  <section id="refs" class="reveal">
+    <span class="eyebrow">References</span>
+    <h2 class="sec-title">เอกสารอ้างอิง</h2>
+    <div class="refs">
+      <h3>จากโครงร่างวิจัยต้นฉบับ</h3>
+      <div id="refsOriginal"></div>
+      <h3>เอกสารเพิ่มเติมที่ใช้ประกอบส่วนถาม–ตอบ</h3>
+      <div id="refsExtra"></div>
+    </div>
+  </section>
+
+</main>
+
+<button id="toTop" aria-label="เลื่อนขึ้นบนสุด" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<footer>
+  จัดทำขึ้นเพื่อสรุปและอธิบายโครงร่างวิจัยทางวิชาการ — ยังไม่ใช่รายงานผลการทดลองที่ดำเนินการจริง
+</footer>
+
+<script>
+// Reference list — numbered footnotes used across the Q&A dataset.
+const REFS = [
+  null, // 0 unused, refs are 1-indexed
+  {label:"โครงร่างวิจัยต้นฉบับ", detail:"ชนิกานต์ ยางสิงอ้อ, ศุภานัน กาดกอง, วรินทร ฉายจิตร. ที่ปรึกษา ผศ.ดร.พรพิมล วงศ์สุวรรณ. โครงร่างวิจัย รายวิชาระเบียบวิธีวิจัยทางการแพทย์แผนไทยประยุกต์.", year:null, tag:"PROPOSAL"},
+  {label:"เมธาวี พุ่มเพ็ชร์ & รัตน์สุดา จรดล (2555)", detail:"การศึกษาคุณภาพวัตถุดิบสมุนไพรรางจืด [โครงงานพิเศษปริญญาตรี]. คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล.", year:2555, tag:"2555"},
+  {label:"Rojsanga et al. (2018)", detail:"Simultaneous determination of caffeic acid and vitexin contents in Thunbergia laurifolia leaf extracts by HPLC. Pharmaceutical Sciences Asia, 45(4), 205–212.", year:2018, tag:"2018"},
+  {label:"Shwe Tin & Yin Yin Khing (2024)", detail:"Morphological and microscopical studies of Thunbergia laurifolia Lindl.", year:2024, tag:"2024"},
+  {label:"Nazar et al. (2025)", detail:"Integrating DNA Barcoding Within an Orthogonal Approach for Herbal Product Authentication: A Narrative Review. Phytochemical Analysis (Wiley).", year:2025, tag:"2025", hot:true},
+  {label:"Hongsing, Palanuvej & Ruangrungsi (2020)", detail:"Pharmacognostic specification and rosmarinic acid content of Thunbergia laurifolia leaf and stem. Walailak Journal of Science and Technology, 17(8), 776–787.", year:2020, tag:"2020"},
+  {label:"Singtonat & Osathanunkul (2015)", detail:"Fast and reliable detection of toxic Crotalaria spectabilis Roth. in Thunbergia laurifolia Lindl. herbal products using DNA barcoding coupled with HRM analysis. BMC Complementary and Alternative Medicine, 15, 162.", year:2015, tag:"2015"},
+  {label:"Osathanunkul et al.", detail:"Development of a DNA barcode library of plants in the Thai Herbal Pharmacopoeia and Monographs for authentication of herbal products. PMC9187672.", year:null, tag:"PMC"},
+  {label:"Leaf anatomy of Thunbergia erecta & T. laurifolia (Malaysia)", detail:"Comparative Leaf Anatomy and Micromorphology of Thunbergia erecta and Thunbergia laurifolia in Peninsular Malaysia. PMC9128654.", year:null, tag:"PMC"},
+  {label:"Menispermaceae leaf anatomy, Roi Et", detail:"การศึกษาลักษณะทางกายวิภาคใบของพืชวงศ์ Menispermaceae 9 ชนิด จังหวัดร้อยเอ็ด. วารสาร ScienceRERU, TCI Thaijo.", year:null, tag:"TH"},
+  {label:"Microscopic Authentication of Commercial Herbal Products (review)", detail:"Potential and Limitations. PMC7295937.", year:null, tag:"PMC"},
+  {label:"Smart Herb Platform", detail:"คณะเภสัชศาสตร์ มหาวิทยาลัยขอนแก่น. ฐานข้อมูลลักษณะทางพฤกษศาสตร์ของรางจืดและย่านาง.", year:null, tag:"DB"},
+  {label:"Thai Herbal Pharmacopoeia — Blue Thunbergia Leaf", detail:"มอนอกราฟใบรางจืด (Thunbergia laurifolia) กรมวิทยาศาสตร์การแพทย์ กระทรวงสาธารณสุข (bdn-thp.dmsc.moph.go.th).", year:null, tag:"THP"},
+  {label:"WHO (1998/2011)", detail:"Quality control methods for medicinal plant materials. World Health Organization.", year:1998, tag:"WHO"},
+  {label:"Das et al. (2022)", detail:"Phytochemical and pharmacological activity of Tiliacora triandra (Colebr.) Diels — review. Journal of Chemistry.", year:2022, tag:"2022"},
+  {label:"Nutmakul (2021)", detail:"Review of Tiliacora triandra ethnobotany and pharmacology. Songklanakarin Journal of Science and Technology, 43(5).", year:2021, tag:"2021"},
+  {label:"Pyrrolizidine alkaloid toxicity review", detail:"วรรณกรรมพิษวิทยาทั่วไปว่าด้วยพิษของ pyrrolizidine alkaloid ในพืชสกุล Crotalaria ต่อตับ.", year:null, tag:"TOX"},
+  {label:"T. laurifolia phytochemistry & pharmacology review", detail:"Phytochemistry and Pharmacological Properties of Thunbergia laurifolia: A Review. Pharmacognosy-type review.", year:2011, tag:"2011"},
+  {label:"Rang Chuet leaf phenolics/flavonoids study (2024)", detail:"การศึกษาสารฟีนอลิกและฟลาโวนอยด์ในใบรางจืดต่อเซลล์ตับและการขับพิษ.", year:2024, tag:"2024"},
+  {label:"Hepatoprotective effect study (2019)", detail:"Aqueous extract of T. laurifolia against alcohol-induced liver injury via reduced oxidative stress and inflammation.", year:2019, tag:"2019"},
+];
+
+const CATEGORIES = [
+  {id:"A", label:"ภาพรวมโครงการ", icon:"◆"},
+  {id:"B", label:"ลักษณะมหภาค", icon:"🍃"},
+  {id:"C", label:"ลักษณะจุลภาค", icon:"🔬"},
+  {id:"D", label:"ระเบียบวิธีวิจัย", icon:"🧪"},
+  {id:"E", label:"การปลอมปน-ความปลอดภัย", icon:"⚠"},
+  {id:"F", label:"เคมีและสารสำคัญ", icon:"⚗"},
+  {id:"G", label:"DNA & Orthogonal", icon:"🧬"},
+  {id:"H", label:"มาตรฐาน-กฎระเบียบ", icon:"📜"},
+  {id:"I", label:"พฤกษศาสตร์พื้นบ้าน", icon:"🌿"},
+  {id:"J", label:"ผลกระทบ-อนาคต", icon:"🚀"},
+];
+
+const QA_DATA = [
+{cat:"A", q:"ทำไมต้องศึกษาเรื่องนี้ ปัญหาหลักของโครงการคืออะไร", a:"รางจืดเป็นสมุนไพรสำคัญที่ใช้กันแพร่หลาย แต่มีลักษณะใบคล้ายย่านางมาก จนอาจเก็บผิดชนิดหรือถูกปลอมปนในผลิตภัณฑ์ โครงการนี้จึงศึกษาลักษณะมหภาคและจุลภาคเพื่อหาจุดแยกที่ชัดเจน และใช้ตรวจสอบผลิตภัณฑ์ท้องตลาด", c:[1]},
+{cat:"A", q:"รางจืดสำคัญอย่างไรในการแพทย์แผนไทย", a:"รางจืดอยู่ในบัญชียาหลักแห่งชาติด้านสมุนไพร ใช้ส่วนใบเป็นยาถอนพิษและลดไข้มาแต่โบราณ การควบคุมคุณภาพวัตถุดิบจึงส่งผลโดยตรงต่อความปลอดภัยของผู้ใช้ยาในวงกว้าง", c:[1,2]},
+{cat:"A", q:"ทำไมย่านางจึงเป็นพืชที่เสี่ยงสับสนกับรางจืดมากกว่าพืชอื่น", a:"ย่านางมีใบเดี่ยวขนาดใกล้เคียง สีเขียวคล้ายกัน และขึ้นในแหล่งเดียวกันกับรางจืดตามธรรมชาติ ทำให้ผู้เก็บเกี่ยวที่ไม่ชำนาญแยกด้วยตาเปล่าได้ยากกว่าพืชหน้าตาต่างชนิดอื่น", c:[12,1]},
+{cat:"A", q:"โครงการนี้ตอบคำถามวิจัยกี่ข้อ อะไรบ้าง", a:"มี 3 ข้อ คือ ลักษณะมหภาค-จุลภาคของทั้งสองชนิดต่างกันอย่างไร ลักษณะใดใช้เป็นเกณฑ์จำแนกได้ และผลิตภัณฑ์รางจืด 5 ชนิดในตลาดมีร่องรอยการปลอมปนของย่านางหรือไม่", c:[1]},
+{cat:"A", q:"วัตถุประสงค์ของโครงการเชื่อมโยงกับคำถามวิจัยอย่างไร", a:"วัตถุประสงค์แต่ละข้อถูกออกแบบให้ตอบคำถามวิจัยข้อเดียวกันโดยตรง: ศึกษาลักษณะมหภาคตอบคำถามข้อ 1 เปรียบเทียบเพื่อหาเกณฑ์จำแนกตอบข้อ 2 และจัดทำข้อมูลเภสัชเวทตรวจผลิตภัณฑ์ตอบข้อ 3", c:[1]},
+{cat:"A", q:"เกณฑ์ FINER คืออะไร และทำไมโครงการนี้จึงผ่านเกณฑ์นี้", a:"FINER เป็นกรอบประเมินความเหมาะสมของหัวข้อวิจัย (Feasible, Interesting, Novel, Ethical, Relevant) โครงการนี้ผ่านทุกข้อ เพราะใช้เครื่องมือพื้นฐาน ราคาถูก มีความสนใจจากวงการจริง ยังไม่มีผู้เปรียบเทียบตรงไปตรงมา ไม่กระทบคนหรือสัตว์ และผลกระทบด้านความปลอดภัยชัดเจน", c:[1,14]},
+{cat:"A", q:"PICO ของโครงการนี้คืออะไร", a:"P คือรางจืด, I คือการเปรียบเทียบลักษณะทางสัณฐานวิทยา, C คือย่านาง, O คือความแตกต่างของเอกลักษณ์ระหว่างรางจืดกับย่านาง ใช้กำหนดกรอบคำถามให้ชัดเจนและวัดผลได้", c:[1]},
+{cat:"A", q:"งบประมาณ 1,500 บาท และระยะเวลา 3 เดือนเพียงพอหรือไม่", a:"เพียงพอสำหรับขอบเขตที่กำหนดไว้ เพราะใช้เพียงกล้องจุลทรรศน์พื้นฐานและตัวอย่างพืชที่หาได้ในท้องถิ่น ไม่มีการวิเคราะห์เคมีหรือ DNA ที่มีต้นทุนสูงอยู่ในขอบเขตนี้", c:[1]},
+{cat:"A", q:"โครงการนี้ต่างจากงานวิจัยปริญญาตรีปี 2555 ที่ศึกษาคุณภาพวัตถุดิบรางจืดอย่างไร", a:"งานปี 2555 เน้นประเมินคุณภาพวัตถุดิบรางจืดเพียงชนิดเดียวตามมาตรฐานทั่วไป ขณะที่โครงการนี้เพิ่มมิติการเปรียบเทียบกับย่านางโดยตรง และขยายไปตรวจผลิตภัณฑ์เชิงพาณิชย์เพื่อหาร่องรอยการปลอมปน", c:[2,1]},
+{cat:"A", q:"ใครได้ประโยชน์จากงานวิจัยนี้มากที่สุด", a:"ผู้บริโภคที่ใช้ผลิตภัณฑ์รางจืด ผู้ผลิตและผู้ควบคุมคุณภาพที่ต้องการเกณฑ์ตรวจสอบต้นทุนต่ำ รวมถึงนักวิจัยเภสัชเวทที่จะใช้เป็นฐานข้อมูลต่อยอด", c:[1]},
+{cat:"B", q:"ลักษณะมหภาคคืออะไร ตรวจดูอะไรบ้าง", a:"คือการตรวจด้วยตาเปล่าหรือแว่นขยายกำลังต่ำ ดูรูปร่าง ขนาด สี พื้นผิว กลิ่น และรส ตามแนวทางควบคุมคุณภาพวัตถุดิบพืชสมุนไพรมาตรฐานสากล", c:[14]},
+{cat:"B", q:"ใบรางจืดมีรูปร่างอย่างไร", a:"ใบเดี่ยว เรียงตรงข้ามเป็นคู่ตามข้อ รูปรีถึงรูปไข่ ปลายแหลม โคนมน กว้างประมาณ 4–7 ซม. ยาว 8–15 ซม. ผิวค่อนข้างเรียบมัน", c:[12]},
+{cat:"B", q:"ใบย่านางมีรูปร่างอย่างไร", a:"ใบเดี่ยวเรียงสลับ รูปรีแกมขอบขนาน ผิวใบด้านบนมันเขียวเข้ม เส้นใบหลักแยกจากฐานใบชัดเจนหลายเส้นซึ่งต่างจากรางจืด", c:[12]},
+{cat:"B", q:"รูปแบบเส้นใบ (venation) ต่างกันอย่างไร", a:"ย่านางมีเส้นใบหลัก 5 เส้นแยกจากฐานใบแบบ palmate และมีร่างแหเส้นใบย่อยเห็นชัด ส่วนรางจืดมีเส้นกลางใบเด่นเส้นเดียวแบบขนนก (pinnate) เส้นใบย่อยไม่เด่นเท่า", c:[12]},
+{cat:"B", q:"การเรียงใบบนกิ่งต่างกันอย่างไร", a:"รางจืดเรียงใบตรงข้ามเป็นคู่ (opposite) ตามแต่ละข้อ ส่วนย่านางเรียงใบสลับ (alternate) ลักษณะนี้เป็นจุดสังเกตแรกที่ตรวจได้ง่ายแม้ในภาคสนาม", c:[12]},
+{cat:"B", q:"ขอบใบและปลายใบต่างกันอย่างไร", a:"ทั้งสองชนิดมีขอบใบเรียบคล้ายกัน แต่ปลายใบรางจืดแหลมเรียวกว่า ขณะที่ย่านางปลายใบมนหรือแหลมสั้นกว่า ต้องดูร่วมกับลักษณะอื่นเพื่อความแม่นยำ", c:[12]},
+{cat:"B", q:"สีและพื้นผิวใบต่างกันอย่างไร", a:"ใบย่านางมักมีสีเขียวเข้มและผิวมันวาวกว่า ส่วนรางจืดสีเขียวสดอมเหลืองเล็กน้อยและผิวเรียบแต่ด้านกว่าเล็กน้อย ความแตกต่างนี้สังเกตได้ชัดเจนที่สุดในใบสด", c:[12]},
+{cat:"B", q:"กลิ่นและรสใช้เป็นเกณฑ์มหภาคได้หรือไม่", a:"ได้ในระดับหนึ่งตามแนวทาง WHO แต่เป็นเกณฑ์เสริมที่ขึ้นกับประสบการณ์ผู้ตรวจ ไม่ควรใช้เป็นเกณฑ์หลักเพียงอย่างเดียวในการยืนยันชนิดพืช", c:[14]},
+{cat:"B", q:"ดอกและผลช่วยแยกชนิดได้หรือไม่ หากเหลือแต่ใบแห้ง", a:"ดอกและผลเป็นลักษณะจำแนกที่ชัดเจนที่สุดเมื่อพืชยังสด แต่ผลิตภัณฑ์สมุนไพรส่วนใหญ่ใช้เฉพาะใบแห้งหรือใบบด จึงต้องพึ่งลักษณะใบและโครงสร้างจุลภาคแทน", c:[12]},
+{cat:"B", q:"ทำไมลักษณะมหภาคอย่างเดียวจึงไม่พอสำหรับผลิตภัณฑ์สำเร็จรูป", a:"กระบวนการตากแห้ง บด หรืออัดแคปซูลทำให้ลักษณะรูปร่างใบ สี และพื้นผิวที่ใช้แยกชนิดสูญหายไปมาก จำเป็นต้องอาศัยลักษณะจุลภาคระดับเซลล์ที่ทนทานกว่าร่วมด้วย", c:[11]},
+{cat:"C", q:"ลักษณะทางจุลภาคคืออะไร ต่างจากมหภาคอย่างไร", a:"คือการตรวจโครงสร้างระดับเซลล์และเนื้อเยื่อด้วยกล้องจุลทรรศน์ เช่น ปากใบ ขน ผลึก และท่อลำเลียง ซึ่งยังคงอยู่แม้วัตถุดิบถูกบดเป็นผงแล้ว ต่างจากมหภาคที่ต้องอาศัยรูปทรงใบทั้งใบ", c:[14]},
+{cat:"C", q:"ปากใบ (stomata) ของรางจืดมีลักษณะอย่างไร", a:"มอนอกราฟใบรางจืดในตำรับยาไทยระบุว่าพบปากใบแบบ diacytic (มีเซลล์ประกบคู่ขนานกับรูปากใบ) ร่วมกับขนต่อม (glandular trichome) บนผิวใบ", c:[13]},
+{cat:"C", q:"ชนิดปากใบ (stomata type) มีกี่แบบ เกี่ยวข้องกับการจำแนกอย่างไร", a:"พืชวงศ์บอระเพ็ดซึ่งเป็นวงศ์เดียวกับย่านางพบปากใบได้หลายแบบ เช่น anomocytic, pentacytic และ tetracytic ความแตกต่างของชนิดปากใบจึงเป็นหนึ่งในเกณฑ์จำแนกพืชสองชนิดที่หน้าตาใบคล้ายกัน", c:[10,13]},
+{cat:"C", q:"ขน (trichome) บนใบรางจืดมีลักษณะอย่างไร", a:"พบขนต่อม (glandular trichome) ร่วมกับลักษณะเนื้อเยื่อผิวใบเฉพาะตัวตามมอนอกราฟของตำรับยาไทย ซึ่งเป็นหนึ่งในจุดสังเกตสำคัญเมื่อตรวจผงยา", c:[13]},
+{cat:"C", q:"ขนบนใบพืชวงศ์เดียวกับย่านางมีลักษณะอย่างไร", a:"งานศึกษากายวิภาคใบพืชวงศ์ Menispermaceae หลายชนิดในไทยพบขนได้ทั้งแบบเซลล์เดียว (unicellular) ขนรูปกระบอง (clavate) และขนต่อม ซึ่งอาจต่างจากขนต่อมที่พบในรางจืด", c:[10]},
+{cat:"C", q:"ผลึกแคลเซียมออกซาเลตคืออะไร พบในรางจืดหรือไม่", a:"เป็นผลึกแร่ธาตุที่พืชหลายชนิดสะสมในเนื้อเยื่อ มอนอกราฟใบรางจืดระบุว่าพบผลึกรูปเข็ม (acicular crystal) ในเนื้อเยื่อพาเรงคิมา ซึ่งเป็นจุดสังเกตเฉพาะที่ช่วยยืนยันชนิดพืช", c:[13]},
+{cat:"C", q:"ลักษณะท่อลำเลียง (vessel) ที่พบในใบรางจืดเป็นแบบใด", a:"พบท่อลำเลียงหลายรูปแบบในภาคตัดขวางใบ ได้แก่ spiral, reticulate และ pitted vessel ซึ่งเป็นลักษณะร่วมที่ต้องเทียบกับรูปแบบท่อลำเลียงของย่านางเพื่อหาจุดต่าง", c:[13]},
+{cat:"C", q:"การตัดภาคตัดขวางใบ (cross-section) ช่วยอะไรในการจำแนก", a:"ช่วยให้เห็นการเรียงตัวของชั้นเนื้อเยื่อ เช่น epidermis, mesophyll และมัดท่อลำเลียงในภาพรวม ซึ่งงานเปรียบเทียบกายวิภาคใบ Thunbergia สองชนิดในมาเลเซียใช้วิธีนี้เป็นหลักในการแยกชนิดพืชสกุลเดียวกัน", c:[9]},
+{cat:"C", q:"ผงยา (powder microscopy) ต่างจากการตัดภาคตัดขวางอย่างไร", a:"ผงยาตรวจจากตัวอย่างที่บดละเอียดแล้ว เห็นเฉพาะชิ้นส่วนเนื้อเยื่อกระจัดกระจาย มอนอกราฟรางจืดยืนยันว่าผงยายังคงลักษณะจุลทรรศน์วินิจฉัยของวัตถุดิบดิบไว้ได้ จึงเหมาะกับการตรวจผลิตภัณฑ์สำเร็จรูปมากกว่า", c:[13,14]},
+{cat:"C", q:"ลักษณะจุลภาคใดน่าจะ \"ทนทาน\" ต่อการบดเป็นผงมากที่สุด", a:"ผลึกแคลเซียมออกซาเลต รูปแบบปากใบ และเศษท่อลำเลียงมักคงสภาพให้เห็นได้แม้ผ่านการบด ขณะที่รูปทรงใบทั้งใบและขนาดเส้นใบมักสูญหายไปก่อน จึงควรเป็นเกณฑ์หลักในการตรวจผลิตภัณฑ์", c:[11,13]},
+{cat:"D", q:"ทำไมต้องยืนยันชนิดพืชด้วยผู้เชี่ยวชาญ (voucher specimen) ก่อนเริ่มเก็บตัวอย่าง", a:"เพราะความแปรปรวนของสายพันธุ์และแหล่งปลูกส่งผลต่อผลลัพธ์ได้มาก หากพืชตั้งต้นระบุชนิดผิด ข้อมูลอ้างอิงทั้งหมดที่ได้จะไม่น่าเชื่อถือ งานศึกษาปริมาณสารสำคัญในรางจืดจากหลายจังหวัดก็ยืนยันว่าความแปรปรวนตามแหล่งที่เก็บมีนัยสำคัญ", c:[3,1]},
+{cat:"D", q:"ทำไมต้องเก็บตัวอย่างจากหลายแหล่งในประเทศไทย", a:"เพื่อให้ข้อมูลอ้างอิงครอบคลุมความแปรปรวนตามธรรมชาติของพืช เช่นเดียวกับงานมาตรฐานเภสัชเวทของรางจืดที่เก็บตัวอย่างจาก 15 แหล่งทั่วประเทศเพื่อความน่าเชื่อถือของข้อมูล", c:[6,3]},
+{cat:"D", q:"ทำไมต้องตรวจผลิตภัณฑ์เชิงพาณิชย์ถึง 5 ผลิตภัณฑ์", a:"จำนวน 5 ผลิตภัณฑ์เป็นขอบเขตที่เหมาะสมกับงบประมาณและเวลา 3 เดือนของโครงการ ขณะเดียวกันก็มากพอจะสะท้อนความหลากหลายของสินค้ารางจืดที่วางขายจริงในท้องตลาดเบื้องต้น", c:[1]},
+{cat:"D", q:"ควรใช้เกณฑ์ใดคัดเลือกผลิตภัณฑ์ทั้ง 5 ชนิด", a:"ควรเลือกให้ครอบคลุมรูปแบบที่พบบ่อย เช่น ชาชง ผงบรรจุแคปซูล และใบแห้งตัดหยาบ เพื่อให้เห็นว่าข้อจำกัดของลักษณะจุลภาคที่ทนทานต่อการแปรรูปแตกต่างกันในแต่ละรูปแบบผลิตภัณฑ์หรือไม่", c:[1,11]},
+{cat:"D", q:"กล้องจุลทรรศน์ชนิดใดเหมาะกับงานวิจัยนี้", a:"กล้องจุลทรรศน์แบบใช้แสง (light microscope) กำลังขยายปานกลางเพียงพอสำหรับดูปากใบ ขน และผลึก ส่วนงานละเอียดระดับพื้นผิวเซลล์อาจใช้กล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (SEM) เสริมได้หากมีทรัพยากร", c:[9,13]},
+{cat:"D", q:"ตัวแปรต้นและตัวแปรตามของงานวิจัยนี้คืออะไร", a:"ตัวแปรต้นคือชนิดพืช (รางจืด, ย่านาง) ส่วนตัวแปรตามคือลักษณะทางสัณฐานวิทยาและจุลทรรศน์ของใบทั้งสองชนิด วัดโดยการสังเกต ถ่ายภาพ และเปรียบเทียบภายใต้กล้องจุลทรรศน์", c:[1]},
+{cat:"D", q:"งานวิจัยนี้เป็นงานวิจัยเชิงทดลองหรือเชิงสำรวจ", a:"เป็นงานวิจัยเชิงทดลองในห้องปฏิบัติการ (laboratory-based experimental research) เพราะมีการเตรียมตัวอย่างและตรวจสอบภายใต้กล้องจุลทรรศน์อย่างเป็นระบบ ไม่ใช่การสำรวจความคิดเห็นหรือข้อมูลภาคสนามเพียงอย่างเดียว", c:[1]},
+{cat:"D", q:"มีประเด็นจริยธรรมการวิจัยที่ต้องพิจารณาหรือไม่", a:"ตามเกณฑ์ FINER ข้อ Ethical โครงการนี้ไม่เกี่ยวข้องกับมนุษย์หรือสัตว์ทดลอง จึงมีความเสี่ยงด้านจริยธรรมต่ำ แต่ยังควรขออนุญาตเก็บตัวอย่างพืชอย่างถูกต้องและให้เครดิตแหล่งที่มาของผลิตภัณฑ์ที่นำมาตรวจ", c:[1]},
+{cat:"D", q:"จะวิเคราะห์ผลเปรียบเทียบลักษณะที่สังเกตได้อย่างไร", a:"ส่วนใหญ่ใช้การวิเคราะห์เชิงพรรณนา (descriptive) เปรียบเทียบลักษณะที่พบระหว่างสองชนิดเป็นตาราง หากต้องการเชิงปริมาณ เช่น ขนาดเซลล์หรือความถี่ปากใบ ก็สามารถใช้สถิติพื้นฐานอย่างค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานได้ตามแบบงานมาตรฐานเภสัชเวทที่ผ่านมา", c:[1,6]},
+{cat:"D", q:"ข้อจำกัดด้านระเบียบวิธีของการศึกษานี้มีอะไรบ้าง", a:"ขนาดตัวอย่างผลิตภัณฑ์ (5 ชนิด) ค่อนข้างเล็กจึงสรุปอ้างอิงทั้งตลาดไม่ได้เต็มที่ และลักษณะจุลภาคบางอย่างอาจสูญหายในผลิตภัณฑ์แปรรูปสูง ทำให้ผลลบอาจไม่ได้หมายความว่าไม่มีการปลอมปนเสมอไป", c:[11,1]},
+{cat:"E", q:"การปลอมปนสมุนไพรหมายถึงอะไร มีกี่รูปแบบ", a:"หมายถึงการที่วัตถุดิบหรือผลิตภัณฑ์มีพืชชนิดอื่นปนอยู่ ไม่ว่าจะตั้งใจหรือไม่ตั้งใจ แบ่งได้เป็นการปลอมปนโดยพืชหน้าตาคล้ายกัน (เช่นกรณีย่านาง-รางจืด) และการปลอมปนด้วยพืชที่ใช้ชื่อสามัญพ้องกันแต่เป็นคนละสปีชีส์", c:[14,5]},
+{cat:"E", q:"เคยมีหลักฐานพบการปลอมปนในผลิตภัณฑ์รางจืดจริงหรือไม่", a:"มี งานวิจัยที่ตรวจผลิตภัณฑ์รางจืดด้วยเทคนิค DNA barcoding ร่วมกับ HRM พบว่าตัวอย่างบางส่วนที่ขายในชื่อ \"รางจืด\" ไม่ได้มีเฉพาะสปีชีส์ Thunbergia laurifolia เพียงอย่างเดียว", c:[7]},
+{cat:"E", q:"พืชที่เคยพบปนในผลิตภัณฑ์รางจืดคือชนิดใด อันตรายอย่างไร", a:"พบพืชสกุล Crotalaria โดยเฉพาะ Crotalaria spectabilis ซึ่งใช้ชื่อสามัญคล้ายกันในบางพื้นที่ พืชชนิดนี้มีสารพิษกลุ่ม pyrrolizidine alkaloid ที่เป็นพิษต่อตับ", c:[7,17]},
+{cat:"E", q:"สารพิษ pyrrolizidine alkaloid อันตรายต่อร่างกายอย่างไร", a:"เมื่อร่างกายเผาผลาญสารนี้ ตับจะเปลี่ยนให้เป็นสารที่ทำปฏิกิริยากับโปรตีนและดีเอ็นเอในเซลล์ตับ ก่อให้เกิดพิษเฉียบพลันหรือเรื้อรังต่อตับ และในบางกรณีอาจเป็นอันตรายถึงชีวิตหากได้รับสะสมปริมาณมาก", c:[17]},
+{cat:"E", q:"ย่านางเองมีอันตรายต่อผู้บริโภคหรือไม่ หากปนในรางจืด", a:"ย่านางเป็นพืชที่บริโภคเป็นอาหารได้ตามปกติและมีงานวิจัยรองรับฤทธิ์ทางยาหลายด้าน จึงไม่ได้เป็นพิษในตัวเอง แต่ความเสี่ยงอยู่ที่การได้รับสารสำคัญของรางจืดในปริมาณต่ำกว่าที่คาดหวัง ทำให้ประสิทธิผลการรักษาลดลง", c:[15,16]},
+{cat:"E", q:"ทำไมผู้บริโภคทั่วไปจึงแยกรางจืดกับย่านางด้วยตาเปล่าได้ยาก", a:"เพราะทั้งสองชนิดมีใบเดี่ยวขนาดใกล้เคียง สีเขียวคล้ายกัน และเมื่อถูกตากแห้งหรือบดเป็นผงแล้ว ลักษณะรูปทรงใบที่เป็นจุดสังเกตหลักจะยิ่งแยกยากขึ้นไปอีก", c:[12]},
+{cat:"E", q:"ผู้บริโภคจะสังเกตสัญญาณเตือนการปลอมปนในผลิตภัณฑ์ได้อย่างไรเบื้องต้น", a:"สังเกตว่าใบแห้งในบรรจุภัณฑ์มีรูปทรงและเส้นใบสม่ำเสมอหรือไม่ หากพบใบที่มีเส้นใบแยกจากฐานหลายเส้นปนอยู่กับใบรูปรีเส้นกลางเด่น อาจเป็นสัญญาณของการปนพืชต่างชนิด แต่วิธีที่แม่นยำยังต้องอาศัยห้องปฏิบัติการ", c:[1,11]},
+{cat:"E", q:"หน่วยงานใดของไทยดูแลเรื่องคุณภาพผลิตภัณฑ์สมุนไพร", a:"สำนักงานคณะกรรมการอาหารและยา (อย.) และกรมวิทยาศาสตร์การแพทย์ กระทรวงสาธารณสุข เป็นหน่วยงานหลักที่กำหนดมาตรฐานและตรวจสอบคุณภาพผลิตภัณฑ์สมุนไพรของไทย รวมถึงจัดทำตำรับยาหลักแห่งชาติ", c:[8,13]},
+{cat:"E", q:"หากพบผลิตภัณฑ์สงสัยปลอมปน ผู้บริโภคควรทำอย่างไร", a:"ควรหยุดใช้ผลิตภัณฑ์ บันทึกข้อมูลฉลากและเลขทะเบียน แล้วแจ้งหน่วยงานกำกับดูแล เพื่อให้มีการตรวจยืนยันด้วยวิธีที่แม่นยำกว่า เช่น DNA barcoding หรือการตรวจสารเคมีเครื่องหมาย", c:[5,8]},
+{cat:"E", q:"การปลอมปนกระทบต่อประสิทธิผลการรักษาอย่างไร ไม่ใช่แค่ความปลอดภัย", a:"หากสัดส่วนของรางจืดแท้ในผลิตภัณฑ์ลดลงจากการปนย่านาง ปริมาณสารออกฤทธิ์ เช่น กรดคาเฟอิกและวิเทกซิน ก็จะลดลงตามไปด้วย ทำให้ผู้ใช้ไม่ได้รับผลการรักษาตามที่คาดหวัง แม้จะไม่เป็นอันตรายโดยตรง", c:[1,18]},
+{cat:"F", q:"สารสำคัญหลักในใบรางจืดคืออะไร", a:"สารสำคัญหลักที่มีการศึกษามาก ได้แก่ กรดคาเฟอิก (caffeic acid), วิเทกซิน (vitexin) และกรดโรสมารินิก (rosmarinic acid) ซึ่งเป็นกลุ่มสารฟีนอลิกและฟลาโวนอยด์ที่สัมพันธ์กับฤทธิ์ต้านอนุมูลอิสระ", c:[3,18]},
+{cat:"F", q:"กรดโรสมารินิกคืออะไร สำคัญอย่างไร", a:"เป็นสารฟีนอลิกที่พบมากในใบรางจืด มีฤทธิ์ต้านอนุมูลอิสระและมักถูกใช้เป็นสารมาตรฐาน (marker compound) ในการควบคุมคุณภาพวัตถุดิบรางจืดด้วยวิธี TLC-densitometry", c:[6]},
+{cat:"F", q:"ปริมาณสารสำคัญในใบกับลำต้นต่างกันหรือไม่", a:"ต่างกันชัดเจน งานมาตรฐานเภสัชเวทของรางจืดพบปริมาณกรดโรสมารินิกในใบสูงกว่าลำต้นมากกว่าสองเท่า จึงอธิบายได้ว่าทำไมส่วนใบจึงถูกเลือกเป็นวัตถุดิบหลักของผลิตภัณฑ์", c:[6]},
+{cat:"F", q:"ปริมาณสารสำคัญแตกต่างกันตามแหล่งปลูกหรือไม่", a:"แตกต่างกันอย่างมีนัยสำคัญ การศึกษาปริมาณกรดคาเฟอิกและวิเทกซินในใบรางจืดจากหลายจังหวัดของไทยด้วย HPLC พบความแปรปรวนตามแหล่งที่เก็บเกี่ยว ซึ่งเป็นเหตุผลหนึ่งที่ต้องยืนยันแหล่งที่มาของตัวอย่างอ้างอิง", c:[3]},
+{cat:"F", q:"วิธี HPLC ใช้ตรวจอะไรในรางจืด", a:"ใช้แยกและวัดปริมาณสารสำคัญอย่างกรดคาเฟอิกและวิเทกซินในสารสกัดใบรางจืดพร้อมกันในการวิเคราะห์ครั้งเดียว ทำให้ควบคุมคุณภาพเชิงปริมาณได้แม่นยำกว่าการตรวจด้วยตาเปล่า", c:[3]},
+{cat:"F", q:"TLC ต่างจาก HPLC อย่างไร ใช้ตรวจเอกลักษณ์รางจืดได้อย่างไร", a:"TLC เป็นวิธีง่ายและราคาถูกกว่า ใช้ยืนยันการมีอยู่ของสารเครื่องหมายผ่านรูปแบบแถบสีหรือการเรืองแสง ตามมอนอกราฟรางจืดที่ใช้แถบเรืองแสงสีฟ้าของกรดคาเฟอิกเป็นเกณฑ์ยืนยันเบื้องต้น ส่วน HPLC ให้ผลเชิงปริมาณที่แม่นยำกว่าแต่ต้นทุนสูงกว่า", c:[13,14]},
+{cat:"F", q:"ย่านางมีสารสำคัญกลุ่มใดบ้าง", a:"บทปริทัศน์พฤกษเคมีของย่านางระบุว่าพบสารหลายกลุ่ม ได้แก่ สารฟีนอลิก อัลคาลอยด์ ฟลาโวนอยด์ เทอร์ปีนอยด์ กรดไขมัน กรดอะมิโน และคาร์โบไฮเดรต ซึ่งแตกต่างจากกลุ่มสารเด่นในรางจืด", c:[15]},
+{cat:"F", q:"การปนย่านางอาจทำให้ผลตรวจสารเคมีของผลิตภัณฑ์รางจืดคลาดเคลื่อนหรือไม่", a:"ใช่ได้ หากย่านางปนในสัดส่วนสูง ปริมาณสารเครื่องหมายของรางจืดต่อน้ำหนักตัวอย่างรวมจะลดลง อาจทำให้ผลตรวจเชิงปริมาณต่ำกว่าความเป็นจริงของรางจืดแท้ สะท้อนความจำเป็นที่ต้องยืนยันชนิดพืชควบคู่กับการตรวจเคมี", c:[1,3]},
+{cat:"F", q:"สารกลุ่มฟลาโวนอยด์ในรางจืดมีฤทธิ์ทางเภสัชวิทยาอะไรบ้าง", a:"สารอนุพันธ์อะพิจีนิน (apigenin) และฟลาโวนอยด์อื่นที่พบในรางจืดสัมพันธ์กับฤทธิ์ต้านอนุมูลอิสระ ต้านการอักเสบ และปกป้องตับตามงานวิจัยด้านเภสัชวิทยาที่ผ่านมา", c:[18,19]},
+{cat:"F", q:"การตรวจเคมีกับการตรวจจุลภาคควรใช้ร่วมกันอย่างไร", a:"การตรวจจุลภาคช่วยยืนยันชนิดพืชเชิงโครงสร้าง ส่วนการตรวจเคมีช่วยยืนยันปริมาณสารออกฤทธิ์ บทปริทัศน์ปี 2025 แนะนำให้ใช้ทั้งสองวิธีร่วมกันแบบ orthogonal เพื่อลดโอกาสสรุปผลผิดพลาดจากวิธีใดวิธีหนึ่งเพียงอย่างเดียว", c:[5,11]},
+{cat:"G", q:"DNA barcoding คืออะไร ทำงานอย่างไร", a:"เป็นเทคนิคระบุชนิดสิ่งมีชีวิตจากลำดับดีเอ็นเอช่วงสั้นที่จำเพาะต่อสปีชีส์ แล้วเทียบกับฐานข้อมูลอ้างอิง ใช้ยืนยันชนิดพืชได้แม่นยำสูงแม้รูปลักษณ์ภายนอกจะคล้ายกันมาก", c:[7,8]},
+{cat:"G", q:"ยีนเครื่องหมาย (marker) ที่ใช้ตรวจรางจืดมีอะไรบ้าง", a:"งานวิจัยที่ตรวจรางจืดด้วย DNA barcoding ใช้เครื่องหมายสี่ตำแหน่ง ได้แก่ matK, rbcL, rpoC และ trnL ร่วมกับเทคนิค High Resolution Melting เพื่อแยกชนิดพืชที่สับสนกัน", c:[7]},
+{cat:"G", q:"Bar-HRM ต่างจาก DNA barcoding ทั่วไปอย่างไร", a:"Bar-HRM ผสานการระบุบาร์โค้ดดีเอ็นเอเข้ากับการวิเคราะห์อุณหภูมิหลอมละลายสูง (HRM) ทำให้ตรวจสอบได้รวดเร็วและราคาถูกกว่าการถอดลำดับดีเอ็นเอแบบเต็มรูปแบบ เหมาะกับการตรวจคัดกรองผลิตภัณฑ์จำนวนมาก", c:[7]},
+{cat:"G", q:"DNA barcoding มีข้อจำกัดอย่างไรกับผลิตภัณฑ์แปรรูป", a:"ผลิตภัณฑ์ที่ผ่านความร้อนหรือแปรรูปสูงมักทำให้สกัดดีเอ็นเอคุณภาพดีได้ยาก บทปริทัศน์ปี 2025 จึงแนะนำให้ใช้ร่วมกับวิธีทางสัณฐานวิทยาหรือเคมีเพื่อยืนยันผลซ้ำ", c:[5]},
+{cat:"G", q:"แนวคิด orthogonal approach ในการยืนยันเอกลักษณ์สมุนไพรคืออะไร", a:"คือการใช้หลายวิธีที่มีหลักการต่างกัน เช่น สัณฐานวิทยา เคมี และ DNA ร่วมกันตรวจสอบชนิดพืช เพื่อให้ผลยืนยันซึ่งกันและกัน ลดโอกาสผลบวกลวงหรือลบลวงจากข้อจำกัดของวิธีใดวิธีหนึ่ง", c:[5]},
+{cat:"G", q:"ทำไมปี 2025 วงการเภสัชเวทจึงให้ความสำคัญกับแนวทาง orthogonal มากขึ้น", a:"เพราะพบว่าการพึ่งพาเทคนิคเดียว ไม่ว่าจะเป็นสัณฐานวิทยาหรือ DNA barcoding ต่างก็มีข้อจำกัดเฉพาะตัว บทปริทัศน์ปี 2025 จึงรวบรวมหลักฐานว่าการผสานวิธีให้ผลที่น่าเชื่อถือกว่าการใช้วิธีเดียวอย่างมีนัยสำคัญ", c:[5]},
+{cat:"G", q:"มีฐานข้อมูลบาร์โค้ด DNA ของสมุนไพรไทยแล้วหรือไม่", a:"มี มีการพัฒนาคลังบาร์โค้ดดีเอ็นเอของพืชในตำรับยาหลักแห่งชาติและตำรับยาไทย ซึ่งครอบคลุมทั้งรางจืดและย่านาง ใช้เป็นฐานอ้างอิงสำหรับตรวจสอบผลิตภัณฑ์สมุนไพรที่สงสัยปลอมปนในอนาคต", c:[8]},
+{cat:"G", q:"วิธีมหภาค-จุลภาคกับ DNA barcoding วิธีไหนควรใช้ก่อน", a:"ควรใช้วิธีมหภาค-จุลภาคเป็นการคัดกรองเบื้องต้นเพราะราคาถูกและรวดเร็ว แล้วจึงส่งตัวอย่างที่สงสัยไปยืนยันซ้ำด้วย DNA barcoding ซึ่งแม่นยำกว่าแต่มีต้นทุนสูงกว่า ตามแนวทาง orthogonal ที่แนะนำ", c:[5,11]},
+{cat:"G", q:"Metabarcoding ต่างจาก barcoding ทั่วไปอย่างไร ใช้เมื่อใด", a:"Barcoding ทั่วไปเหมาะกับการยืนยันพืชชนิดเดียวในตัวอย่าง ส่วน metabarcoding ใช้ตรวจความหลากหลายของชนิดพืชในผลิตภัณฑ์ที่มีส่วนผสมซับซ้อนหลายชนิดพร้อมกัน เหมาะกับผลิตภัณฑ์สมุนไพรตำรับผสม", c:[5]},
+{cat:"G", q:"ในอนาคตควรต่อยอดงานวิจัยนี้ด้วยเทคนิคใดเพิ่มเติม", a:"ควรนำตัวอย่างที่พบลักษณะจุลภาคน่าสงสัยไปยืนยันซ้ำด้วย DNA barcoding หรือ Bar-HRM ตามแนวทางที่เคยใช้ตรวจจับการปนเปื้อนพืชพิษในผลิตภัณฑ์รางจืดมาก่อน เพื่อให้ผลสรุปมีความหนักแน่นระดับ orthogonal confirmation", c:[5,7]},
+{cat:"H", q:"บัญชียาหลักแห่งชาติด้านสมุนไพรคืออะไร", a:"เป็นบัญชีรายการสมุนไพรและตำรับยาแผนไทยที่กระทรวงสาธารณสุขรับรองให้ใช้ในระบบสาธารณสุข รางจืดเป็นหนึ่งในสมุนไพรที่อยู่ในบัญชีนี้ ทำให้มีการใช้งานแพร่หลายและต้องการการควบคุมคุณภาพที่เข้มงวด", c:[1]},
+{cat:"H", q:"Thai Herbal Pharmacopoeia (THP) คืออะไร เกี่ยวข้องกับรางจืดอย่างไร", a:"เป็นตำรับมาตรฐานยาสมุนไพรไทยที่จัดทำโดยกรมวิทยาศาสตร์การแพทย์ กำหนดลักษณะและเกณฑ์คุณภาพของวัตถุดิบสมุนไพรแต่ละชนิด ซึ่งมีมอนอกราฟของใบรางจืด (Blue Thunbergia Leaf) บรรจุอยู่แล้ว", c:[13]},
+{cat:"H", q:"มาตรฐาน THP กำหนดลักษณะจุลภาคของรางจืดไว้อย่างไรบ้าง", a:"มอนอกราฟระบุลักษณะเนื้อเยื่อผิวใบ ปากใบแบบ diacytic ขนต่อม ผลึกรูปเข็มในเนื้อเยื่อ และรูปแบบท่อลำเลียงแบบ spiral, reticulate และ pitted พร้อมกำหนดวิธี TLC ยืนยันกรดคาเฟอิก", c:[13]},
+{cat:"H", q:"ค่าทางเคมีฟิสิกส์ เช่น ค่าเถ้า (ash value) คืออะไร ใช้ควบคุมคุณภาพอย่างไร", a:"ค่าเถ้าคือปริมาณสารอนินทรีย์ที่เหลือหลังเผาวัตถุดิบที่อุณหภูมิกำหนด ใช้ตรวจสอบสิ่งปนเปื้อนจากดินทรายหรือแร่ธาตุ งานมาตรฐานเภสัชเวทของรางจืดใช้ค่านี้ร่วมกับค่าสารสกัดเป็นเกณฑ์ควบคุมคุณภาพวัตถุดิบ", c:[14,6]},
+{cat:"H", q:"WHO มีแนวทางควบคุมคุณภาพวัตถุดิบสมุนไพรอย่างไร", a:"WHO เผยแพร่คู่มือวิธีควบคุมคุณภาพวัตถุดิบพืชสมุนไพร ครอบคลุมการตรวจมหภาค จุลภาค สิ่งปนเปื้อน ค่าเถ้า ปริมาณสารสกัด และความชื้น เพื่อให้ห้องปฏิบัติการทั่วโลกใช้เป็นมาตรฐานเดียวกัน", c:[14]},
+{cat:"H", q:"ผลิตภัณฑ์สมุนไพรในไทยต้องผ่านการตรวจสอบอะไรก่อนขึ้นทะเบียน", a:"ต้องผ่านการตรวจสอบคุณภาพวัตถุดิบและความปลอดภัยตามเกณฑ์ของสำนักงานคณะกรรมการอาหารและยา โดยอ้างอิงมาตรฐานจากตำรับยาไทยและแนวทางสากลอย่าง WHO ประกอบกัน", c:[8,14]},
+{cat:"H", q:"มาตรฐานเหล่านี้ครอบคลุมย่านางด้วยหรือไม่", a:"คลังบาร์โค้ดดีเอ็นเอของพืชในตำรับยาไทยครอบคลุมทั้งรางจืดและย่านางแล้ว แต่มาตรฐานเชิงเปรียบเทียบลักษณะมหภาค-จุลภาคระหว่างสองชนิดโดยตรงยังมีจำกัด ซึ่งเป็นช่องว่างที่งานวิจัยนี้พยายามเติมเต็ม", c:[8,1]},
+{cat:"H", q:"การไม่มีมาตรฐานเปรียบเทียบกับสิ่งปลอมปนโดยตรงเป็นช่องว่างอย่างไร", a:"มาตรฐานปัจจุบันมักอธิบายลักษณะของรางจืดเพียงชนิดเดียวโดยไม่ได้เทียบเคียงกับย่านางซึ่งเป็นสิ่งปลอมปนที่พบบ่อยที่สุดในทางปฏิบัติ ทำให้ผู้ตรวจสอบขาดเกณฑ์แยกแยะที่ชัดเจนเมื่อต้องตัดสินใจจริง", c:[1]},
+{cat:"H", q:"ผลการศึกษานี้จะช่วยเติมเต็มมาตรฐานที่มีอยู่ได้อย่างไร", a:"ข้อมูลเปรียบเทียบที่ได้จะเป็นส่วนเสริมของมอนอกราฟมาตรฐานเดิม ทำให้ผู้ตรวจสอบมีเกณฑ์จำเพาะเจาะจงมากขึ้นในการแยกรางจืดจากย่านางเมื่อสงสัยการปลอมปน", c:[1,13]},
+{cat:"H", q:"หน่วยงานกำกับดูแลจะนำผลวิจัยนี้ไปใช้ต่อได้อย่างไร", a:"สามารถนำเกณฑ์ลักษณะจุลภาคที่ค้นพบไปใช้เป็นแนวทางตรวจคัดกรองเบื้องต้นก่อนส่งตรวจยืนยันเชิงลึก ช่วยลดต้นทุนการตรวจสอบคุณภาพผลิตภัณฑ์สมุนไพรในระบบกำกับดูแล", c:[1,8]},
+{cat:"I", q:"รางจืดใช้รักษาอะไรในการแพทย์แผนไทยดั้งเดิม", a:"ใช้ใบเป็นยาถอนพิษ แก้พิษเบื่อเมา ลดไข้ และช่วยขับสารพิษออกจากร่างกาย เป็นภูมิปัญญาที่สืบทอดมานานและได้รับการบรรจุในบัญชียาหลักแห่งชาติ", c:[1,18]},
+{cat:"I", q:"ย่านางใช้ประโยชน์อย่างไรในวิถีชีวิตคนไทย", a:"ย่านางใช้ทั้งเป็นอาหารและยาพื้นบ้าน น้ำคั้นจากใบนิยมใช้ปรุงอาหาร เช่น แกงเลียง และยังมีการใช้ตามภูมิปัญญาพื้นบ้านเพื่อลดไข้และบำรุงร่างกาย", c:[16]},
+{cat:"I", q:"ทำไมย่านางจึงนิยมใช้ในอาหารมากกว่ารางจืด", a:"ย่านางมีรสชาติที่เข้ากับอาหารพื้นบ้านได้ดีและไม่มีข้อจำกัดด้านรสขมเท่ารางจืด บทปริทัศน์ด้านชาติพันธุ์พฤกษศาสตร์จึงระบุว่าย่านางถูกใช้ทั้งในครัวเรือนและเป็นยาควบคู่กันมาอย่างยาวนาน", c:[16]},
+{cat:"I", q:"ฤทธิ์ทางเภสัชวิทยาที่มีงานวิจัยรองรับของรางจืดมีอะไรบ้าง", a:"มีรายงานฤทธิ์ต้านอนุมูลอิสระ ต้านจุลชีพ ต้านการเพิ่มจำนวนเซลล์ผิดปกติ ปกป้องตับ ต้านการอักเสบ ขับพิษ และลดน้ำตาลในเลือด จากงานปริทัศน์และงานทดลองหลายชิ้น", c:[18,20]},
+{cat:"I", q:"ฤทธิ์ทางเภสัชวิทยาที่มีงานวิจัยรองรับของย่านางมีอะไรบ้าง", a:"บทปริทัศน์รายงานฤทธิ์ต้านอนุมูลอิสระ ปกป้องเซลล์ประสาท ต้านเบาหวาน ต้านเชื้อมาลาเรีย ลดไข้ ต้านการอักเสบ ต้านมะเร็ง และต้านจุลชีพ แม้หลักฐานระดับคลินิกยังมีจำกัด", c:[15,16]},
+{cat:"I", q:"รางจืดและย่านางอยู่ในวงศ์พืชเดียวกันหรือไม่", a:"ไม่ รางจืดอยู่ในวงศ์ Acanthaceae ส่วนย่านางอยู่ในวงศ์ Menispermaceae จึงเป็นพืชต่างวงศ์กันทางอนุกรมวิธาน แต่มีลักษณะใบที่คล้ายคลึงกันจนเกิดความสับสนในทางปฏิบัติ (convergent appearance)", c:[9,10]},
+{cat:"I", q:"ชื่อพื้นเมืองอื่น ๆ ของรางจืดที่อาจทำให้สับสนเพิ่มคืออะไร", a:"รางจืดมีชื่อเรียกอื่น เช่น \"ว่านรางจืด\" หรือในบางพื้นที่ใช้ชื่อสามัญที่พ้องกับพืชสกุล Crotalaria ซึ่งเป็นสาเหตุหนึ่งที่เคยนำไปสู่การปนเปื้อนพืชพิษในผลิตภัณฑ์ตามที่งานวิจัย DNA barcoding เคยพบ", c:[7,1]},
+{cat:"I", q:"เกษตรกรที่ปลูกรางจืดจะได้ประโยชน์จากองค์ความรู้นี้อย่างไร", a:"สามารถใช้ลักษณะมหภาคและจุลภาคที่ชัดเจนช่วยคัดแยกต้นกล้าหรือใบที่เก็บเกี่ยวไม่ให้ปนย่านางตั้งแต่ต้นทาง ลดความเสี่ยงที่ผลผลิตจะถูกปฏิเสธคุณภาพในภายหลัง", c:[1]},
+{cat:"I", q:"มีงานวิจัยด้านพิษวิทยาของรางจืดเองหรือไม่ ปลอดภัยแค่ไหน", a:"มีงานศึกษาฤทธิ์ปกป้องตับของสารสกัดน้ำใบรางจืดในสัตว์ทดลองที่ได้รับแอลกอฮอล์ พบว่าช่วยลดภาวะเครียดออกซิเดชันและการอักเสบ สนับสนุนว่ารางจืดเองมีความปลอดภัยและมีศักยภาพเชิงบำบัดเมื่อใช้ในรูปแบบที่ถูกต้อง ไม่ปนเปื้อน", c:[20]},
+{cat:"I", q:"การใช้รางจืดและย่านางร่วมกันในตำรับยาพื้นบ้านมีหรือไม่", a:"ในตำรับยาพื้นบ้านบางสูตรมีการใช้สมุนไพรหลายชนิดร่วมกันเพื่อเสริมฤทธิ์ ซึ่งยิ่งเพิ่มความเสี่ยงที่จะเก็บหรือระบุชนิดพืชผิดหากผู้เตรียมยาไม่มีความชำนาญเพียงพอในการแยกรางจืดจากย่านาง", c:[1]},
+{cat:"J", q:"ผลลัพธ์ที่คาดว่าจะได้รับจากโครงการนี้มีอะไรบ้าง", a:"ได้ข้อมูลลักษณะมหภาคและจุลภาคของรางจืดและย่านางเป็นข้อมูลอ้างอิง ได้ลักษณะสำคัญที่ใช้จำแนกพืชทั้งสองชนิด ทราบผลตรวจผลิตภัณฑ์ 5 ชนิด และได้ฐานข้อมูลควบคุมคุณภาพสำหรับงานวิจัยเภสัชเวทต่อไป", c:[1]},
+{cat:"J", q:"ข้อมูลที่ได้จะถูกใช้เป็นมาตรฐานอ้างอิงได้อย่างไร", a:"สามารถนำไปเสริมมอนอกราฟมาตรฐานของตำรับยาไทยที่มีอยู่ ให้ครอบคลุมการเปรียบเทียบกับย่านางโดยตรง ซึ่งยังไม่มีการระบุไว้อย่างชัดเจนในมาตรฐานปัจจุบัน", c:[1,13]},
+{cat:"J", q:"งานวิจัยขั้นต่อไปที่ควรทำหลังจากนี้คืออะไร", a:"ควรยืนยันลักษณะจุลภาคที่พบด้วย DNA barcoding หรือ Bar-HRM ในตัวอย่างที่สงสัย และขยายจำนวนผลิตภัณฑ์ที่ตรวจให้มากขึ้นเพื่อให้ผลสรุปครอบคลุมตลาดมากกว่าเดิม", c:[5,7]},
+{cat:"J", q:"ควรขยายผลไปตรวจสมุนไพรชนิดอื่นที่มีปัญหาคล้ายกันหรือไม่", a:"ควร เพราะปัญหาพืชหน้าตาคล้ายกันถูกปลอมปนไม่ได้เกิดเฉพาะกับรางจืด แนวทาง orthogonal ที่ผสานมหภาค จุลภาค เคมี และ DNA เข้าด้วยกันสามารถนำไปปรับใช้กับสมุนไพรคู่เสี่ยงอื่นได้เช่นกัน", c:[5]},
+{cat:"J", q:"ผลการศึกษาจะช่วยผู้ประกอบการ SME สมุนไพรไทยอย่างไร", a:"ผู้ประกอบการสามารถใช้เกณฑ์จุลภาคที่ค้นพบตรวจสอบวัตถุดิบตั้งต้นด้วยต้นทุนต่ำก่อนผลิตสินค้า ช่วยลดความเสี่ยงที่สินค้าจะถูกตรวจพบปัญหาคุณภาพภายหลังวางขาย", c:[1]},
+{cat:"J", q:"งานวิจัยนี้เชื่อมโยงกับนโยบายสมุนไพรแห่งชาติอย่างไร", a:"สอดคล้องกับทิศทางการควบคุมคุณภาพสมุนไพรในบัญชียาหลักแห่งชาติและตำรับยาไทย ซึ่งภาครัฐผลักดันให้มีมาตรฐานตรวจสอบที่เข้าถึงง่ายและนำไปใช้ได้จริงในระดับท้องถิ่น", c:[1,8]},
+{cat:"J", q:"ข้อเสนอแนะเชิงนโยบายจากงานวิจัยนี้คืออะไร", a:"ควรส่งเสริมให้ห้องปฏิบัติการระดับท้องถิ่นมีเกณฑ์ตรวจลักษณะจุลภาคเบื้องต้นสำหรับสมุนไพรเสี่ยงปลอมปนสูง ก่อนส่งต่อห้องปฏิบัติการกลางเพื่อยืนยันด้วยวิธีขั้นสูงเมื่อจำเป็น", c:[1]},
+{cat:"J", q:"งานวิจัยนี้มีข้อจำกัดใดที่ควรระวังเมื่อแปลผล", a:"ผลจากผลิตภัณฑ์เพียง 5 ชนิดไม่ควรถูกสรุปเป็นภาพรวมของตลาดทั้งหมด และการไม่พบลักษณะปลอมปนในตัวอย่างที่ตรวจ ไม่ได้แปลว่าผลิตภัณฑ์อื่นในตลาดจะไม่มีปัญหาเช่นกัน", c:[11,1]},
+{cat:"J", q:"ทำไมความรู้ด้านเภสัชเวทพื้นฐานจึงยังสำคัญในยุคที่มีเทคโนโลยี DNA", a:"เพราะวิธีมหภาค-จุลภาคเข้าถึงง่าย ราคาถูก และให้ผลรวดเร็วกว่า เหมาะเป็นด่านคัดกรองแรกก่อนใช้ทรัพยากรไปกับเทคนิค DNA ที่มีต้นทุนสูงกว่า ทั้งสองแนวทางจึงเสริมกันมากกว่าแข่งขันแทนที่กัน", c:[11,5]},
+{cat:"J", q:"สรุปภาพรวม ทำไมผู้ที่สนใจสมุนไพรไทยควรรู้จักงานวิจัยนี้", a:"เพราะเป็นตัวอย่างที่แสดงให้เห็นว่าการควบคุมคุณภาพสมุนไพรที่ใช้แพร่หลายอย่างรางจืด ต้องอาศัยทั้งความรู้พื้นฐานด้านเภสัชเวทและความเข้าใจพืชคล้ายคลึงอย่างย่านาง เพื่อปกป้องทั้งความปลอดภัยและประสิทธิผลของผู้ใช้ยาในที่สุด", c:[1]},
+];
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = (pct||0) + '%';
+    toTop.classList.toggle('show', h.scrollTop > 500);
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.08});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  var navLinks = document.querySelectorAll('.topnav a');
+  var sections = Array.prototype.map.call(navLinks, function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onNavScroll(){
+    var y = window.scrollY + 90;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s && s.offsetTop <= y) current = s; });
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+(current && current.id)); });
+  }
+  document.addEventListener('scroll', onNavScroll, {passive:true});
+  onNavScroll();
+
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var dur = 900, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1-p, 3))).toLocaleString('en-US');
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var countEls = document.querySelectorAll('[data-count]');
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } });
+  }, {threshold:.5});
+  countEls.forEach(function(el){ cio.observe(el); });
+
+  var origBox = document.getElementById('refsOriginal');
+  var extraBox = document.getElementById('refsExtra');
+  REFS.forEach(function(ref, i){
+    if(!ref) return;
+    var div = document.createElement('div');
+    div.className = 'ref-item'; div.id = 'ref-'+i;
+    var badge = ref.tag === '2025' ? '<span class="ref-badge">2025</span>' : '';
+    div.innerHTML = '<span class="ref-num">['+i+']</span><span>'+ref.label+badge+' — '+ref.detail+'</span>';
+    if(i <= 4) origBox.appendChild(div); else extraBox.appendChild(div);
+  });
+
+  function flashRef(n){
+    var el = document.getElementById('ref-'+n);
+    if(!el) return;
+    document.getElementById('refs').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.classList.add('flash');
+      setTimeout(function(){ el.classList.remove('flash'); }, 1400);
+    }, 350);
+  }
+
+  var qaList = document.getElementById('qaList');
+  var qaEmpty = document.getElementById('qaEmpty');
+  var qaCount = document.getElementById('qaCount');
+  var pillsBox = document.getElementById('qaPills');
+  var catLabel = {}; CATEGORIES.forEach(function(c){ catLabel[c.id] = c; });
+
+  var allPill = document.createElement('button');
+  allPill.className = 'qa-pill active'; allPill.type = 'button'; allPill.dataset.cat = 'ALL';
+  allPill.textContent = 'ทั้งหมด';
+  pillsBox.appendChild(allPill);
+  CATEGORIES.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'qa-pill'; b.type = 'button'; b.dataset.cat = c.id;
+    b.innerHTML = '<span>'+c.icon+'</span><span>'+c.label+'</span>';
+    pillsBox.appendChild(b);
+  });
+
+  var items = QA_DATA.map(function(item, idx){
+    var el = document.createElement('div');
+    el.className = 'qa-item';
+    el.dataset.cat = item.cat;
+    el.dataset.text = (item.q + ' ' + item.a).toLowerCase();
+
+    var cites = item.c.map(function(n){
+      var ref = REFS[n];
+      var hot = ref && ref.tag === '2025' ? ' hot' : '';
+      return '<span class="cite-chip'+hot+'" data-ref="'+n+'" title="'+(ref?ref.label:'')+'">['+n+']'+(ref&&ref.tag==='2025'?' 2025':'')+'</span>';
+    }).join('');
+
+    el.innerHTML =
+      '<button class="qa-q" type="button" aria-expanded="false">' +
+        '<span class="qa-tag">'+catLabel[item.cat].icon+' '+catLabel[item.cat].label+'</span>' +
+        '<span class="qa-qtext">'+item.q+'</span>' +
+        '<svg class="qa-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>' +
+      '</button>' +
+      '<div class="qa-panel"><div class="qa-panel-inner"><div class="qa-body"><p>'+item.a+'</p><div class="qa-cites">'+cites+'</div></div></div></div>';
+
+    var btn = el.querySelector('.qa-q');
+    btn.addEventListener('click', function(){
+      var open = el.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    el.querySelectorAll('.cite-chip').forEach(function(chip){
+      chip.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        flashRef(chip.getAttribute('data-ref'));
+      });
+    });
+    qaList.appendChild(el);
+    return el;
+  });
+
+  var activeCat = 'ALL';
+  var searchInput = document.getElementById('qaSearch');
+  var clearBtn = document.getElementById('qaClear');
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    clearBtn.style.display = q ? 'block' : 'none';
+    var visible = 0;
+    items.forEach(function(el){
+      var matchesCat = activeCat === 'ALL' || el.dataset.cat === activeCat;
+      var matchesText = !q || el.dataset.text.indexOf(q) !== -1;
+      var show = matchesCat && matchesText;
+      el.hidden = !show;
+      if(show) visible++;
+    });
+    qaCount.textContent = 'แสดง ' + visible + ' จาก ' + items.length + ' คำถาม';
+    qaEmpty.classList.toggle('show', visible === 0);
+  }
+
+  pillsBox.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.qa-pill');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    pillsBox.querySelectorAll('.qa-pill').forEach(function(p){ p.classList.toggle('active', p === btn); });
+    applyFilter();
+  });
+  searchInput.addEventListener('input', applyFilter);
+  clearBtn.addEventListener('click', function(){ searchInput.value=''; applyFilter(); searchInput.focus(); });
+
+  var toggleAllBtn = document.getElementById('qaToggleAll');
+  var expanded = false;
+  toggleAllBtn.addEventListener('click', function(){
+    expanded = !expanded;
+    items.forEach(function(el){
+      if(el.hidden) return;
+      el.classList.toggle('open', expanded);
+      el.querySelector('.qa-q').setAttribute('aria-expanded', expanded ? 'true':'false');
+    });
+    toggleAllBtn.textContent = expanded ? 'ย่อทั้งหมด' : 'ขยายทั้งหมด';
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
